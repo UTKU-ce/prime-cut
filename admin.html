@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Prime Cut | Luxury Steakhouse</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Marcellus&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- RESET & GLOBAL PREMIUM AYARLAR --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        :root {
+            --bg-dark-wood: #0f0d0b; /* Koyu Ahşap Esintili Siyah */
+            --bg-light-wood: #1a1613; /* Bir Ton Açık Ahşap Gövde */
+            --bg-card: #221c18; /* Kartlar İçin Premium Kahve/Siyah */
+            --gold: #d4af37; /* Saf Altın Vurgu */
+            --gold-hover: #b89322;
+            --gold-dark: #aa820a;
+            --text-light: #f4f1ea; /* Kırık Beyaz Göz Yormayan Işık */
+            --text-muted: #a89f91; /* Eskitme Mat Ton */
+            --font-title: 'Cinzel', serif;
+            --font-serif: 'Marcellus', serif;
+            --font-body: 'Montserrat', sans-serif;
+            --transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        html, body {
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark-wood);
+            color: var(--text-light);
+            font-family: var(--font-body);
+            line-height: 1.6;
+        }
+
+        img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* --- REUSABLE SECTION STİLLERİ --- */
+        section {
+            padding: 100px 8%;
+            width: 100%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-family: var(--font-title);
+            font-size: 2.6rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .section-title h2 span {
+            color: var(--gold);
+            text-shadow: 0 0 1px rgba(212, 175, 55, 0.2);
+        }
+
+        .section-title p {
+            color: var(--gold);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-family: var(--font-body);
+        }
+
+        /* Lüks Buton Tasarımları */
+        .btn {
+            display: inline-block;
+            padding: 14px 36px;
+            background-color: var(--gold);
+            color: #000000;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            border: 1px solid var(--gold);
+            font-family: var(--font-body);
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--gold);
+            border-color: var(--gold);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text-light);
+            border: 1px solid rgba(244, 241, 234, 0.3);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--text-light);
+            color: #000000;
+            border-color: var(--text-light);
+        }
+
+        /* --- HEADER & GOLD NAVIGATION --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 25px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            background-color: rgba(15, 13, 11, 0.98);
+            padding: 18px 8%;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-family: var(--font-title);
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-light);
+            text-decoration: none;
+            letter-spacing: 3px;
+            z-index: 1005;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--gold);
+        }
+
+        /* Hamburger Butonu Ayarı (Z-Index Düzeltmeli) */
+        .burger {
+            display: none;
+            cursor: pointer;
+            z-index: 1005;
+            background: transparent;
+            border: none;
+            padding: 5px;
+        }
+
+        .burger div {
+            width: 26px;
+            height: 2px;
+            background-color: var(--gold);
+            margin: 6px 0;
+            transition: var(--transition);
+        }
+
+        /* --- STEAKHOUSE HERO SECTION --- */
+        #hero {
+            height: 100vh;
+            background: linear-gradient(rgba(15,13,11,0.6), rgba(15,13,11,0.9)), url('https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1600') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        #hero h1 {
+            font-family: var(--font-title);
+            font-size: 4.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+            line-height: 1.1;
+        }
+
+        #hero h1 span {
+            color: var(--gold);
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        #hero p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+        }
+
+        /* --- HAKKIMIZDA --- */
+        #about {
+            background-color: var(--bg-light-wood);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            border-top: 1px solid rgba(212, 175, 55, 0.05);
+        }
+
+        .about-img img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+        }
+
+        .about-text h3 {
+            font-family: var(--font-serif);
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: var(--text-light);
+            font-weight: 400;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+            text-align: justify;
+        }
+
+        /* --- PREMIUM MEAL MENU --- */
+        #menu {
+            background-color: var(--bg-dark-wood);
+        }
+
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 10px 22px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            color: var(--gold);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            background-color: rgba(34, 28, 24, 0.4);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            background: var(--bg-card);
+            padding: 25px;
+            border: 1px solid rgba(212, 175, 55, 0.03);
+            transition: var(--transition);
+        }
+
+        .menu-item:hover {
+            border-color: var(--gold);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+        }
+
+        .item-details h4 {
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+            color: var(--text-light);
+        }
+
+        .item-details p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            padding-right: 20px;
+        }
+
+        .item-price {
+            color: var(--gold);
+            font-family: var(--font-title);
+            font-size: 1.3rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        /* --- MASTER CHEF KISMI --- */
+        #chef {
+            background-color: var(--bg-light-wood);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .chef-text h3 {
+            font-family: var(--font-title);
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+        }
+
+        .chef-text .title {
+            color: var(--gold);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            margin-bottom: 25px;
+            display: block;
+            font-weight: 500;
+        }
+
+        .chef-text p {
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            font-style: italic;
+            font-size: 1rem;
+            font-family: var(--font-serif);
+        }
+
+        .chef-img img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        /* --- REZERVASYON (GOLDEN LUXURY FORM) --- */
+        #reservation {
+            background: linear-gradient(rgba(15,13,11,0.85), rgba(15,13,11,0.95)), url('https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1200') no-repeat center center/cover;
+        }
+
+        .res-form {
+            max-width: 750px;
+            margin: 0 auto;
+            background: rgba(26, 22, 19, 0.96);
+            padding: 45px;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            width: 100%;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 14px;
+            background: #0b0908;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            color: var(--text-light);
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--gold);
+            background: #14110f;
+        }
+
+        /* Select elementindeki ok işaretini ve rengini uyumlu yapma */
+        .form-group select option {
+            background: var(--bg-card);
+            color: var(--text-light);
+        }
+
+        .res-form .btn {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        /* --- İLETİŞİM & HARİTA --- */
+        #contact {
+            background-color: var(--bg-dark-wood);
+            padding-bottom: 0;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .info-item i {
+            color: var(--gold);
+            font-size: 1.4rem;
+            margin-top: 4px;
+        }
+
+        .info-item h4 {
+            font-family: var(--font-title);
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        .info-item p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 380px;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            filter: grayscale(1) invert(0.92) contrast(1.3) sepia(0.2); /* Haritayı lüks koyu ahşap moduna entegre eder */
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #080605;
+            padding: 50px 8% 30px;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 25px;
+        }
+
+        .footer-socials a {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .footer-socials a:hover {
+            color: var(--gold);
+        }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* ==========================================================================
+           RESPONSIVE AYARLAR (MOBİL UYUMLULUK KORUMALARI)
+           ========================================================================== */
+        @media (max-width: 992px) {
+            section { padding: 70px 6%; }
+            #about, #chef, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+            .chef-img { order: -1; }
+            .about-img img, .chef-img img { height: 350px; }
+            #hero h1 { font-size: 3.2rem; }
+        }
+
+        @media (max-width: 768px) {
+            .burger {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 100%;
+                height: 100vh;
+                background-color: rgba(15, 13, 11, 0.99);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 35px;
+                transition: var(--transition);
+                z-index: 1000;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-links a {
+                font-size: 1.1rem;
+                letter-spacing: 3px;
+            }
+
+            /* Hamburger Çizgi Animasyonları (X Şekli) */
+            .toggle .line1 {
+                transform: rotate(-45deg) translate(-5px, 6px);
+            }
+            .toggle .line2 {
+                opacity: 0;
+            }
+            .toggle .line3 {
+                transform: rotate(45deg) translate(-5px, -6px);
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .res-form {
+                padding: 25px 20px;
+            }
+
+            #hero h1 {
+                font-size: 2.4rem;
+            }
+
+            .hero-btns {
+                flex-direction: column;
+                width: 100%;
+                padding: 0 5%;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            #hero h1 { font-size: 2rem; }
+            .section-title h2 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="navbar">
+        <a href="#" class="logo">THE PRIME<span> CUT</span></a>
+        <ul class="nav-links">
+            <li><a href="#hero" class="active">Giriş</a></li>
+            <li><a href="#about">Mirasımız</a></li>
+            <li><a href="#menu">Menü</a></li>
+            <li><a href="#chef">Üstat</a></li>
+            <li><a href="#reservation">Rezervasyon</a></li>
+            <li><a href="#contact">İletişim</a></li>
+        </ul>
+        <button class="burger" aria-label="Menüyü Aç">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </button>
+    </header>
+
+    <section id="hero">
+        <p>Geleneksel Dry-Aged Sanatı</p>
+        <h1>Kusursuz Ateşin <span>Lezzeti</span></h1>
+        <div class="hero-btns">
+            <a href="#reservation" class="btn">Masa Rezerve Et</a>
+            <a href="#menu" class="btn btn-outline">Menüyü Keşfet</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="about-img">
+            <img src="https://images.unsplash.com/photo-1546964124-0cce460f38ef?q=80&w=800" alt="Mühürlü Steak Izgara">
+        </div>
+        <div class="about-text">
+            <div class="section-title" style="text-align: left; margin-bottom: 25px;">
+                <p>Mirasımız</p>
+                <h2>Ateş, Meşe ve <span>Tutku</span></h2>
+            </div>
+            <h3>28 Gün Boyunca Dinlendirilen Özel Seçkiler</h3>
+            <p>The Prime Cut olarak, etlerimizi sadece pişirmiyoruz; onları bir sanat eserine dönüştürüyoruz. Özel besi çiftliklerinden seçilen en seçkin kesimleri, kontrollü nem odalarında 28 gün boyunca dry-aged tekniğiyle dinlendiriyor, ardından meşe odununda harlanan yüksek ateşle buluşturuyoruz.</p>
+            <a href="#menu" class="btn">Koleksiyonu İncele</a>
+        </div>
+    </section>
+
+    <section id="menu">
+        <div class="section-title">
+            <p>Özel Kesim Seçkileri</p>
+            <h2>Steakhouse <span>Menü</span></h2>
+        </div>
+        
+        <div class="menu-tabs">
+            <button class="tab-btn active" onclick="filterMenu('all')">Tümü</button>
+            <button class="tab-btn" onclick="filterMenu('starters')">Başlangıç & Şarküteri</button>
+            <button class="tab-btn" onclick="filterMenu('mains')">İmza Steakler</button>
+            <button class="tab-btn" onclick="filterMenu('desserts')">Tamamlayıcılar</button>
+        </div>
+
+        <div class="menu-grid" id="menu-container">
+            <div class="menu-item" data-category="starters">
+                <div class="item-details">
+                    <h4>Füme Kaburga Lokum</h4>
+                    <p>8 saat tütsülenmiş dana kaburga, özel gravyer peyniri sos ile.</p>
+                </div>
+                <div class="item-price">340 ₺</div>
+            </div>
+            <div class="menu-item" data-category="starters">
+                <div class="item-details">
+                    <h4>Beef Tartar Gold</h4>
+                    <p>Bıçak arası kıyılmış antrikot, trüflü hardal ve bıldırcın yumurtası.</p>
+                </div>
+                <div class="item-price">420 ₺</div>
+            </div>
+
+            <div class="menu-item" data-category="mains">
+                <div class="item-details">
+                    <h4>Dry-Aged Tomahawk (800g)</h4>
+                    <p>Meşe odununda pişirilmiş, kemikli premium sırt eti. Kaya tuzu sunumuyla.</p>
+                </div>
+                <div class="item-price">1.450 ₺</div>
+            </div>
+            <div class="menu-item" data-category="mains">
+                <div class="item-details">
+                    <h4>Dallas Steak</h4>
+                    <p>Özel yağ dokusuna sahip, döküm ızgarada mühürlenmiş dana pirzola.</p>
+                </div>
+                <div class="item-price">890 ₺</div>
+            </div>
+
+            <div class="menu-item" data-category="desserts">
+                <div class="item-details">
+                    <h4>Katmer-i Şahane</h4>
+                    <p>Çıtır antep fıstıklı sıcak katmer, kesme manda kaymağı eşliğinde.</p>
+                </div>
+                <div class="item-price">320 ₺</div>
+            </div>
+            <div class="menu-item" data-category="desserts">
+                <div class="item-details">
+                    <h4>Trüflü Kuşkonmaz Sote</h4>
+                    <p>Steak yanına özel taze parmesan kaplı çıtır kuşkonmazlar.</p>
+                </div>
+                <div class="item-price">210 ₺</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="chef">
+        <div class="chef-text">
+            <div class="section-title" style="text-align: left; margin-bottom: 15px;">
+                <p>Mutfaktaki Üstat</p>
+                <h2>Ateşin <span>Efendisi</span></h2>
+            </div>
+            <h3>Şef Murat Demirci</h3>
+            <span class="title">Master of Meat & Pitmaster</span>
+            <p>"Et, doğru dokunuşu sabırla bekleyen bir elementtir. Isının derecesi, odunun cinsi ve tuzun kristal yapısı bir araya geldiğinde mutfakta gastronomi üstü bir bağ kurulur. Misafirlerimize bu bağı sunuyoruz."</p>
+        </div>
+        <div class="chef-img">
+            <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?q=80&w=800" alt="Usta Steak Şefi">
+        </div>
+    </section>
+
+    <section id="reservation">
+        <div class="section-title">
+            <p>Ayrıcalıklı Masanızı Ayırın</p>
+            <h2>VIP <span>Rezervasyon</span></h2>
+        </div>
+        
+        <form class="res-form" id="resForm">
+            <div class="form-row">
+                <div class="form-group">
+                    <input type="text" placeholder="İsminiz Soyisminiz" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="E-posta Adresiniz" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <input type="tel" placeholder="Telefon Numaranız" required>
+                </div>
+                <div class="form-group">
+                    <select required>
+                        <option value="" disabled selected>Kişi Seçimi</option>
+                        <option value="1">1 Süvari</option>
+                        <option value="2">2 Kişi (VIP)</option>
+                        <option value="4">4 Kişi (Loca)</option>
+                        <option value="5">5+ Kişi (Grup)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <input type="date" required>
+                </div>
+                <div class="form-group">
+                    <input type="time" required>
+                </div>
+            </div>
+            <div class="form-group" style="margin-bottom: 20px;">
+                <textarea rows="4" placeholder="Şefe Not (Et pişme derecesi tercihi, alerji veya özel kutlama durumları)"></textarea>
+            </div>
+            <button type="submit" class="btn">Rezervasyon Talebi Gönder</button>
+        </form>
+    </section>
+
+    <section id="contact">
+        <div class="section-title">
+            <p>Ayrıcalıklı Lokasyon</p>
+            <h2>İletişim & <span>Adres</span></h2>
+        </div>
+        
+        <div class="contact-grid">
+            <div class="contact-info">
+                <div class="info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <h4>Adresimiz</h4>
+                        <p>Vali Konağı Caddesi, No: 88, Nişantaşı, Şişli / İstanbul</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <div>
+                        <h4>Telefon</h4>
+                        <p>+90 (212) 444 34 26</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <h4>E-Posta</h4>
+                        <p>prime@theprimecut.com</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <h4>Hizmet Saatleri</h4>
+                        <p>Salı - Pazar: 13:00 - 00:00 (Pazartesi Kapalıyız)</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="map-container">
+                <iframe src="http://googleusercontent.com/maps.google.com/3" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <a href="#" class="logo">THE PRIME<span> CUT</span></a>
+            <div class="footer-socials">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+        <p>© 2026 The Prime Cut Steakhouse. Fine-Dining Experience.</p>
+    </footer>
+
+    <script>
+        // --- Hamburger Menü Açılış / Kapanış ---
+        const burger = document.querySelector('.burger');
+        const navLinks = document.querySelector('.nav-links');
+        const navItems = document.querySelectorAll('.nav-links a');
+
+        burger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            burger.classList.toggle('toggle');
+        });
+
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                burger.classList.remove('toggle');
+            });
+        });
+
+        // --- Navbar Scroll ve Aktif Sekme Takibi ---
+        const navbar = document.getElementById('navbar');
+        const sections = document.querySelectorAll('section');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (window.pageYOffset >= (sectionTop - 220)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(a => {
+                a.classList.remove('active');
+                if (a.getAttribute('href').includes(current)) {
+                    a.classList.add('active');
+                }
+            });
+        });
+
+        // --- Menü Filtreleme ---
+        function filterMenu(category) {
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            if(window.event && window.event.target) {
+                window.event.target.classList.add('active');
+            }
+
+            const items = document.querySelectorAll('.menu-item');
+            items.forEach(item => {
+                if (category === 'all') {
+                    item.style.display = 'flex';
+                } else {
+                    if (item.getAttribute('data-category') === category) {
+                        item.style.display = 'flex';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                }
+            });
+        }
+
+        // --- Form Onayı ---
+        document.getElementById('resForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('VIP rezervasyon talebiniz başarıyla alındı. Müsaitlik durumuna göre sizinle özel olarak iletişime geçilecektir.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
